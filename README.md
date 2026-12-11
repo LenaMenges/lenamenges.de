@@ -17,6 +17,16 @@ Datenschutz `https://lenamenges.de/datenschutz`, autorisierte Domain `lenamenges
 Lokal ansehen: `python -m http.server 8765 --directory website` (im Ordner `repos`),
 dann http://localhost:8765.
 
+## Bild austauschen
+
+Eigenes Bild (z. B. `foto.jpg`) in diesen Ordner legen und in `index.html` die Zeile mit
+`<img src="/bild.svg" …>` auf `src="/foto.jpg"` ändern, dazu den `alt`-Text (kurze Beschreibung
+des Bildes) und `width`/`height` (Pixelmaße des Fotos) anpassen. Große Fotos vorher auf etwa
+1600 px Breite verkleinern. Die Seite passt das Bild selbst an die Bildschirmgröße an.
+Committen und pushen, nach ein bis zwei Minuten ist es online.
+
+Fotos von anderen Personen oder fremde Bilder nur mit deren Erlaubnis bzw. passender Lizenz.
+
 ## Was noch fehlt
 
 1. ~~E-Mail-Adresse anlegen~~ – erledigt 2026-12-11: eigenes Gmail-Konto nur für die Webseite.
