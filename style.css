@@ -53,67 +53,63 @@ footer {
 
 footer a { color: inherit; }
 
-/* Startseite: Bild füllt den ersten Bildschirm, fährt beim Scrollen hoch
-   und bleibt als Leiste (--bar hoch) oben stehen. Reines CSS, kein JavaScript. */
+/* Startseite: Bildkarte mittig im ersten Bildschirm. Beim Scrollen fährt sie hoch,
+   bis nur ihr unterer Streifen (--strip) zu sehen ist, und bleibt dort oben hängen.
+   Reines CSS. Maße: --w Kartenbreite, --h Kartenhöhe (Bild 3:2), --gap Abstand oben/unten. */
 .home {
-  --bar: 4rem;
   display: block;
+  container-type: inline-size;
+  --w: min(40rem, 100cqw - 3rem);
+  --h: calc(var(--w) * 2 / 3);
+  --gap: max(1.5rem, (100svh - var(--h)) / 2);
+  --strip: min(7rem, var(--h) * 0.35);
 }
 
-.hero {
+.home .card {
   position: sticky;
-  top: calc(var(--bar) - 100vh);
-  top: calc(var(--bar) - 100svh);
+  top: calc(var(--strip) - var(--h));
   z-index: 1;
-  height: 100vh;
-  height: 100svh;
+  width: var(--w);
+  margin: var(--gap) auto 0;
+  border-radius: 1.25rem;
   overflow: hidden;
-  background: #2c2340;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.15);
 }
 
-.hero img {
-  position: absolute;
-  inset: 0;
+.home .card img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 65% 100%;
+  height: auto;
 }
 
-.hero .bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--bar);
+.home .below {
+  min-height: var(--gap);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 1.5rem;
-  color: #f3ecf5;
-  font-size: 0.95rem;
-  letter-spacing: 0.03em;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
 }
 
-.hero .bar a { color: inherit; text-decoration: none; opacity: 0.85; }
-.hero .bar a:hover { opacity: 1; text-decoration: underline; }
+.home h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
 
-.hero .hint {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--bar) + 1rem);
-  translate: -50% 0;
-  width: 2.75rem;
-  height: 2.75rem;
+.home .hint {
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  color: #f3ecf5;
-  opacity: 0.75;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--muted);
   animation: hint 2.4s ease-in-out infinite;
 }
 
-.hero .hint:hover { opacity: 1; }
+.home .hint:hover { color: var(--text); }
 
 @keyframes hint {
   0%, 100% { transform: translateY(0); }
@@ -121,19 +117,19 @@ footer a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero .hint { animation: none; }
+  .home .hint { animation: none; }
 }
 
-/* Inhalt unter dem Bild; mindestens so hoch, dass das Bild ganz hochfahren kann */
+/* Inhalt; mindestens so hoch, dass die Karte ganz hochfahren kann */
 .home .content {
-  min-height: calc(100vh - var(--bar));
-  min-height: calc(100svh - var(--bar));
+  min-height: calc(100vh - var(--gap) - var(--strip));
+  min-height: calc(100svh - var(--gap) - var(--strip));
   display: flex;
   flex-direction: column;
 }
 
-.home main { padding-top: 3.5rem; }
-.home section { scroll-margin-top: calc(var(--bar) + 1.5rem); }
+.home main { padding-top: 2rem; }
+.home section { scroll-margin-top: calc(var(--strip) + 2rem); }
 .home .app h2 { font-size: 1.3rem; margin: 0 0 0.75rem; }
 .home .app p { margin: 0 0 1rem; }
 
