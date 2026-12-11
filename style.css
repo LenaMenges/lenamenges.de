@@ -72,6 +72,15 @@ footer a { color: inherit; }
   color: var(--muted);
 }
 
+.home .app {
+  max-width: 36rem;
+  margin-top: 3.5rem;
+  text-align: left;
+}
+
+.home .app h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.home .app p { margin: 0 0 0.9rem; }
+
 /* Textseiten */
 .text h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 0.5rem; }
 .text h2 { font-size: 1.2rem; margin: 2.25rem 0 0.5rem; }
