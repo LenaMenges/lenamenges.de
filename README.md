@@ -19,13 +19,8 @@ dann http://localhost:8765.
 
 ## Was noch fehlt
 
-1. **E-Mail-Adresse anlegen** (Lena). Eine eigene Adresse nur für die Webseite, nicht die private.
-   - Entweder eine Adresse auf der eigenen Domain (z. B. `kontakt@lenamenges.de`). Dafür braucht es
-     einen Mail-Anbieter bzw. eine Weiterleitung und MX-Einträge bei INWX.
-   - Oder ein neues Konto bei einem Freemail-Anbieter.
-2. **Adresse eintragen** in `datenschutz/index.html`. Sie steht dort zweimal als
-   `[E-Mail-Adresse]`, im `mailto:`-Link und im sichtbaren Text. Danach den HTML-Kommentar
-   „PLATZHALTER“ darüber löschen.
+1. ~~E-Mail-Adresse anlegen~~ – erledigt 2026-12-11: eigenes Gmail-Konto nur für die Webseite.
+2. ~~Adresse in `datenschutz/index.html` eintragen~~ – erledigt.
 3. **Öffentliches GitHub-Repo** `LenaMenges/lenamenges.de` anlegen und diesen Ordner pushen.
    Es muss öffentlich sein, weil GitHub Pages bei kostenlosen Konten nur dann geht. Es steht
    nichts Geheimes drin.
