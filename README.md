@@ -43,11 +43,9 @@ Fotos von anderen Personen oder fremde Bilder nur mit deren Erlaubnis bzw. passe
 6. ~~HTTPS~~ – erledigt: Zertifikat von GitHub (verlängert sich selbst), „Enforce HTTPS“ an,
    `http://` und `www` leiten auf `https://lenamenges.de` um.
 7. ~~Prüfen~~ – erledigt: Startseite und `/datenschutz/` laden per HTTPS.
-
-Noch offen, optional: die Domain unter https://github.com/settings/pages verifizieren
-(„Add a domain“; GitHub nennt einen TXT-Eintrag für INWX). Dann kann niemand sonst die Domain
-für eine eigene GitHub-Pages-Seite verwenden. Der rote Hinweis „DNS check unsuccessful“ in den
-Pages-Einstellungen war am 2026-12-11 veraltet; die Seite lief trotzdem.
+8. ~~Domain bei GitHub verifizieren~~ – erledigt 2026-12-11 (TXT-Eintrag
+   `_github-pages-challenge-…` bei INWX, **nicht löschen**). Damit kann niemand sonst
+   `lenamenges.de` für eine eigene GitHub-Pages-Seite verwenden.
 
 Ein Impressum ist nicht nötig, solange die Seite rein privat bleibt (nichts verkauft, keine
 journalistischen Inhalte). Kommt später mehr dazu, das noch einmal prüfen.
