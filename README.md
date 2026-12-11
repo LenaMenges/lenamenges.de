@@ -36,18 +36,18 @@ Fotos von anderen Personen oder fremde Bilder nur mit deren Erlaubnis bzw. passe
    „Lena Menges“ mit der GitHub-noreply-Adresse (lokale Git-Konfiguration dieses Repos).
 4. ~~GitHub Pages einschalten~~ – erledigt: Branch `main`, Ordner `/`, Custom Domain
    `lenamenges.de` (Datei `CNAME`).
-5. **DNS bei INWX** (Lena): A-Einträge für die Hauptdomain (`@`, ohne Subdomain) auf
-   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   (die Parking-IP `185.181.104.242` dafür entfernen). Für `www` den bisherigen Eintrag durch
-   einen CNAME auf `lenamenges.github.io` ersetzen. `*.home` und `home` bleiben unverändert.
-   Empfohlen: die Domain unter https://github.com/settings/pages verifizieren („Add a domain“;
-   GitHub nennt einen TXT-Eintrag, der ebenfalls bei INWX eingetragen wird). Dann kann niemand
-   sonst die Domain für eine eigene GitHub-Pages-Seite verwenden.
-6. **HTTPS**: Wenn das DNS greift, in den Pages-Einstellungen „Enforce HTTPS“ anhaken
-   (das Zertifikat kann ein paar Minuten bis Stunden dauern).
-7. **Prüfen**: `https://lenamenges.de` und `https://lenamenges.de/datenschutz` laden von außen
-   (z. B. am Handy im Mobilfunknetz). In der Google Cloud Console muss dann nichts mehr
-   geändert werden, die Links im Branding stimmen bereits.
+5. ~~DNS bei INWX~~ – erledigt 2026-12-11: Hauptdomain A → `185.199.108.153`, `.109`, `.110`,
+   `.111` (GitHub Pages), `www` CNAME → `lenamenges.github.io`, Parking-Wildcard `*` gelöscht.
+   `*.home`/`home` (Heimserver, nur im WLAN), NS, SOA und der TXT `google-site-verification`
+   (Search Console) bleiben.
+6. ~~HTTPS~~ – erledigt: Zertifikat von GitHub (verlängert sich selbst), „Enforce HTTPS“ an,
+   `http://` und `www` leiten auf `https://lenamenges.de` um.
+7. ~~Prüfen~~ – erledigt: Startseite und `/datenschutz/` laden per HTTPS.
+
+Noch offen, optional: die Domain unter https://github.com/settings/pages verifizieren
+(„Add a domain“; GitHub nennt einen TXT-Eintrag für INWX). Dann kann niemand sonst die Domain
+für eine eigene GitHub-Pages-Seite verwenden. Der rote Hinweis „DNS check unsuccessful“ in den
+Pages-Einstellungen war am 2026-12-11 veraltet; die Seite lief trotzdem.
 
 Ein Impressum ist nicht nötig, solange die Seite rein privat bleibt (nichts verkauft, keine
 journalistischen Inhalte). Kommt später mehr dazu, das noch einmal prüfen.
