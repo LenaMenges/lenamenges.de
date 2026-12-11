@@ -53,24 +53,43 @@ footer {
 
 footer a { color: inherit; }
 
-/* Startseite: Bildkarte mittig im ersten Bildschirm. Beim Scrollen fährt sie hoch,
-   bis nur ihr unterer Streifen (--strip) zu sehen ist, und bleibt dort oben hängen.
-   Reines CSS. Maße: --w Kartenbreite, --h Kartenhöhe (Bild 3:2), --gap Abstand oben/unten. */
+/* Startseite: Bildkarte mittig im ersten Bildschirm. Beim Scrollen fährt sie nach oben und
+   bleibt dort ganz sichtbar stehen; der Text scrollt darunter. Reines CSS.
+   Maße: --w Kartenbreite (so begrenzt, dass die Karte höchstens etwa die obere Hälfte füllt),
+   --h Kartenhöhe (Bild 3:2), --pad Rand um die angeheftete Karte, --gap Abstand oben/unten. */
 .home {
   display: block;
   container-type: inline-size;
-  --w: min(40rem, 100cqw - 3rem);
+  --w: min(40rem, 100cqw - 3rem, 66svh);
   --h: calc(var(--w) * 2 / 3);
-  --gap: max(1.5rem, (100svh - var(--h)) / 2);
-  --strip: min(7rem, var(--h) * 0.35);
+  --pad: 1.5rem;
+  --gap: max(var(--pad), (100svh - var(--h)) / 2);
+}
+
+.home .stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-top: calc(var(--gap) - var(--pad));
+  padding: var(--pad) 0;
+  background: var(--bg);
+}
+
+/* weicher Übergang, unter dem der Text verschwindet */
+.home .stage::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 1.5rem;
+  background: linear-gradient(var(--bg), transparent);
+  pointer-events: none;
 }
 
 .home .card {
-  position: sticky;
-  top: calc(var(--strip) - var(--h));
-  z-index: 1;
   width: var(--w);
-  margin: var(--gap) auto 0;
+  margin: 0 auto;
   border-radius: 1.25rem;
   overflow: hidden;
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.15);
@@ -83,7 +102,7 @@ footer a { color: inherit; }
 }
 
 .home .below {
-  min-height: var(--gap);
+  min-height: calc(var(--gap) - var(--pad));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -120,16 +139,15 @@ footer a { color: inherit; }
   .home .hint { animation: none; }
 }
 
-/* Inhalt; mindestens so hoch, dass die Karte ganz hochfahren kann */
+/* Inhalt; mindestens so hoch wie der Platz unter der angehefteten Karte */
 .home .content {
-  min-height: calc(100vh - var(--gap) - var(--strip));
-  min-height: calc(100svh - var(--gap) - var(--strip));
+  min-height: calc(100svh - var(--h) - 2 * var(--pad));
   display: flex;
   flex-direction: column;
 }
 
 .home main { padding-top: 2rem; }
-.home section { scroll-margin-top: calc(var(--strip) + 2rem); }
+.home section { scroll-margin-top: calc(var(--h) + 2 * var(--pad) + 1rem); }
 .home .app h2 { font-size: 1.3rem; margin: 0 0 0.75rem; }
 .home .app p { margin: 0 0 1rem; }
 
