@@ -20,9 +20,9 @@ dann http://localhost:8765.
 ## Bild austauschen
 
 Eigenes Bild (z. B. `foto.jpg`) in diesen Ordner legen und in `index.html` die Zeile mit
-`<img src="/bild.svg" …>` auf `src="/foto.jpg"` ändern, dazu den `alt`-Text (kurze Beschreibung
+`<img src="/bild.svg" …>` (oben im `<header class="hero">`) auf `src="/foto.jpg"` ändern, dazu den `alt`-Text (kurze Beschreibung
 des Bildes) und `width`/`height` (Pixelmaße des Fotos) anpassen. Große Fotos vorher auf etwa
-1600 px Breite verkleinern. Die Seite passt das Bild selbst an die Bildschirmgröße an.
+1600 px Breite verkleinern. Das Bild füllt den ersten Bildschirm und wird dafür an den Rändern beschnitten; beim Scrollen bleibt sein unterster Streifen als Leiste oben stehen. Welcher Ausschnitt zu sehen ist, steuert `object-position` bei `.hero img` in `style.css`.
 Committen und pushen, nach ein bis zwei Minuten ist es online.
 
 Fotos von anderen Personen oder fremde Bilder nur mit deren Erlaubnis bzw. passender Lizenz.
